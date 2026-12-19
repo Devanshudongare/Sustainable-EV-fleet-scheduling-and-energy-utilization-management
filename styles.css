@@ -377,22 +377,73 @@ tbody tr:last-child td { border-bottom: 0; }
 .station-map-heading { align-items: center; margin-bottom: 14px; }
 .map-badge { display: inline-flex; align-items: center; gap: 7px; color: #a4b7c8; font-size: 9px; }
 .map-badge .live-dot { width: 6px; height: 6px; flex-basis: 6px; box-shadow: none; }
-.station-map-search { display: flex; max-width: 620px; gap: 9px; margin-bottom: 8px; }
+.charging-map-links { display: flex; align-items: center; gap: 12px; }
+.charging-map-links > a { color: #68bce8; font-size: 9px; font-weight: 600; text-decoration: none; }
+.charging-map-links > a:hover { color: #a5ddf6; }
+.station-map-search { display: flex; align-items: end; max-width: 900px; gap: 9px; margin-bottom: 10px; }
 .station-map-search input { min-width: 0; flex: 1; padding: 0 11px; border: 1px solid #344d63; border-radius: 7px; color: var(--ink); background: #142536; font: inherit; font-size: 10px; }
 .station-map-search input::placeholder { color: #8fa4b8; }
 .station-map-search input:focus { border-color: #68aada; outline: 0; box-shadow: 0 0 0 3px #4cb5e31f; }
+.charging-radius-label { display: grid; gap: 4px; color: #a4b7c8; font-size: 8px; }
+.charging-radius-label select { min-height: 34px; padding: 0 9px; border: 1px solid #344d63; border-radius: 7px; color: var(--ink); background: #142536; font: inherit; font-size: 9px; }
+.charging-map-filters { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 9px; }
+.charging-map-filters label { display: inline-flex; align-items: center; gap: 6px; color: #c5d3df; font-size: 9px; cursor: pointer; }
+.charging-map-filters input { width: 13px; height: 13px; accent-color: #47a9d8; }
 .station-map-status { min-height: 14px; margin: 0 0 10px; color: #91a6b9; font-size: 9px; }
 .station-map-status.is-error { color: #f1c47b; }
-.station-map { position: relative; min-height: 360px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #142536; }
+.station-map { position: relative; height: 360px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #e8eef3; }
 .station-map-placeholder { display: grid; min-height: 358px; margin: 0; place-items: center; padding: 24px; color: #91a6b9; font-size: 11px; text-align: center; }
+.charging-map-marker { display: grid !important; place-items: center; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 2px 6px #10253675; }
+.charging-map-marker span { width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.charging-map-marker-dc { background: #e46b58; }
+.charging-map-marker-ac { background: #258fca; }
+.charging-map-marker-swap { background: #9c72d2; }
+.marker-cluster-small, .marker-cluster-medium, .marker-cluster-large { color: #fff; background: #328dc4a8 !important; }
+.marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div { color: #fff !important; background: #176f9be8 !important; font: 700 11px var(--font-body) !important; }
+.nearby-charging-results { margin-top: 15px; }
+.nearby-charging-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+.nearby-charging-heading h3 { margin: 0; color: #e3edf6; font: 700 12px var(--font-heading); }
+.nearby-charging-heading > span { color: #91a6b9; font-size: 9px; }
+.nearby-charging-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.nearby-charging-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: #142536; }
+.nearby-charging-card > div:first-child { min-width: 0; }
+.nearby-charging-card strong { display: block; overflow: hidden; color: #e3edf6; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.nearby-charging-card p { margin: 4px 0 2px; color: #b7c8d7; font-size: 8px; }
+.nearby-charging-card small { color: #91a6b9; font-size: 8px; }
+.nearby-charging-actions { display: flex; flex: 0 0 auto; gap: 5px; }
+.nearby-charging-actions .button { min-height: 28px; padding: 5px 7px; font-size: 8px; text-decoration: none; }
+.nearby-charging-more { grid-column: 1 / -1; margin: 0; color: #91a6b9; font-size: 8px; }
+.station-map-guide { display: grid; gap: 8px; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #142536; }
+.station-map-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.station-map-legend span { display: inline-flex; align-items: center; gap: 7px; color: #c5d3df; font-size: 9px; }
+.station-map-guide p { margin: 0; color: #91a6b9; font-size: 9px; line-height: 1.5; }
+.charger-legend-dot { width: 9px; height: 9px; border: 1px solid #fff; border-radius: 50%; }
+.charger-legend-dc { background: #e46b58; }
+.charger-legend-ac { background: #258fca; }
+.charger-legend-swap { background: #9c72d2; }
+.leaflet-container { font: inherit; }
+.leaflet-control-zoom { overflow: hidden; border: 0 !important; border-radius: 9px !important; box-shadow: 0 2px 10px #14283b2e !important; }
+.leaflet-control-zoom a, .leaflet-control-zoom a:hover { width: 34px !important; height: 34px !important; line-height: 34px !important; color: #294154 !important; background: #fff !important; }
+.leaflet-control-zoom a:hover { color: #1282b7 !important; background: #f3f8fb !important; }
+.leaflet-control-attribution { color: #465c6b !important; background: #fffffff0 !important; }
+.leaflet-control-attribution a { color: #176f97 !important; }
+.leaflet-control-scale-line { border-color: #4e6270 !important; color: #344955 !important; background: #ffffffe0 !important; text-shadow: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 @media (max-width: 600px) {
   .station-map-panel { padding: 14px 12px 12px; }
   .station-map-search { flex-direction: column; }
   .station-map-search input { min-height: 35px; }
-  .station-map { min-height: 300px; }
+  .station-map-search > *, .charging-radius-label { width: 100%; }
+  .charging-radius-label select, .station-map-search .button { width: 100%; }
+  .charging-map-links { align-items: flex-start; flex-direction: column; gap: 7px; }
+  .station-map { height: 300px; }
   .station-map-placeholder { min-height: 298px; }
+  .station-map-legend { gap: 8px 12px; }
+  .nearby-charging-list { grid-template-columns: 1fr; }
+  .nearby-charging-card { align-items: flex-start; flex-direction: column; }
+  .nearby-charging-actions { width: 100%; }
+  .nearby-charging-actions .button { flex: 1; text-align: center; }
 }
 
 .road-feedback { margin-top: 20px; padding-top: 19px; border-top: 1px solid var(--line); }
@@ -489,3 +540,87 @@ td { color: #bdcbd8; border-color: #2d4359; }
 .avatar { background: #473b2b; color: #f1d6ac; }
 .button-secondary:hover, .select-button:hover, .icon-button:hover { border-color: #4e829d; background: #20384c; }
 .section-page a:focus-visible { outline-color: #72cbed; }
+
+.add-vehicle-panel { margin-bottom: 15px; padding: 0; }
+.add-vehicle-panel > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 17px; cursor: pointer; list-style: none; }
+.add-vehicle-panel > summary::-webkit-details-marker { display: none; }
+.add-vehicle-panel > summary > span:first-child { display: grid; gap: 4px; }
+.add-vehicle-panel summary strong { color: #e3edf6; font: 700 12px var(--font-heading); }
+.add-vehicle-panel summary small { color: #a4b7c8; font-size: 9px; }
+.add-vehicle-toggle { color: #8bd5f2; font-size: 18px; transition: transform .18s ease; }
+.add-vehicle-panel[open] .add-vehicle-toggle { transform: rotate(45deg); }
+.fleet-vehicle-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 0 17px 17px; }
+.fleet-vehicle-form label, .charge-config-grid label { display: grid; gap: 5px; color: #bdcbd8; font-size: 9px; font-weight: 600; }
+.fleet-vehicle-form input, .charge-config-grid input, .fleet-row-controls input, .fleet-row-controls select, .charging-vehicle-table input { width: 100%; min-width: 0; min-height: 34px; padding: 7px 9px; border: 1px solid #344d63; border-radius: 6px; color: var(--ink); background: #142536; font: 400 10px var(--font-body); }
+.fleet-vehicle-form label span { color: #91a6b9; font-size: 8px; font-weight: 400; }
+.fleet-vehicle-form input:focus, .charge-config-grid input:focus, .fleet-row-controls input:focus, .fleet-row-controls select:focus, .charging-vehicle-table input:focus { border-color: #68aada; outline: 0; box-shadow: 0 0 0 3px #4cb5e31f; }
+.fleet-vehicle-form > button { align-self: end; min-height: 34px; }
+.fleet-feedback { grid-column: 1 / -1; min-height: 14px; margin: 0; color: #81d7b6; font-size: 9px; }
+.fleet-feedback.is-error { color: #f1c47b; }
+.fleet-table-wrap table { min-width: 1000px; }
+.fleet-battery-display { display: grid; grid-template-columns: 42px auto; align-items: center; gap: 4px 7px; }
+.fleet-battery-display .battery-level { grid-column: 1; grid-row: 1; width: 42px; }
+.fleet-battery-display strong { grid-column: 2; grid-row: 1; }
+.fleet-battery-display small { grid-column: 1 / -1; color: #91a6b9; font-size: 8px; }
+.fleet-row-controls { display: flex; min-width: 200px; align-items: center; gap: 5px; }
+.fleet-row-controls input { width: 60px; padding: 5px; }
+.fleet-row-controls select { width: 106px; padding: 5px; }
+.fleet-row-save { min-height: 29px; padding: 0 8px; font-size: 9px; }
+.fleet-delivery-panel { margin-top: 15px; }
+.fleet-empty-cell { padding: 20px; color: #91a6b9; text-align: center; }
+.fleet-data-note { margin: 12px 2px; color: #91a6b9; font-size: 9px; line-height: 1.5; }
+.fleet-data-error { margin: 0 0 14px; padding: 10px 12px; border: 1px solid #6c4d2e; border-radius: 7px; color: #f1c47b; background: #31291f; font-size: 10px; }
+
+.charging-scheduler { margin-bottom: 15px; }
+.charging-config-panel { padding: 18px; }
+.charge-config-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 16px 0 22px; }
+.charge-config-grid input { margin-top: 2px; }
+.charge-config-grid label span { color: #91a6b9; font-size: 8px; font-weight: 400; }
+.charging-station-overview { margin-bottom: 20px; }
+.charging-station-overview h3, .charging-vehicle-heading h3 { margin: 0 0 4px; color: #e3edf6; font: 700 12px var(--font-heading); }
+.charging-station-overview .panel-heading p, .charging-vehicle-heading p { color: #91a6b9; font-size: 9px; }
+.charging-vehicle-heading { margin: 0 0 10px; }
+.charging-vehicle-table table { min-width: 700px; }
+.charging-vehicle-table input { width: 100px; min-height: 30px; padding: 5px 7px; }
+.charging-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 15px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: #152536; }
+.charging-actions p { margin: 0; color: #a4b7c8; font-size: 9px; line-height: 1.5; }
+.charging-actions p.is-error { color: #f1c47b; }
+.charge-sessions-panel { margin-bottom: 15px; }
+.charge-sessions-panel table { min-width: 880px; }
+
+.analytics-five-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 12px; }
+.analytics-chart-panel { min-width: 0; }
+.analytics-chart-panel:first-child { grid-column: 1 / -1; }
+.chart-period { padding: 5px 8px; border: 1px solid var(--line); border-radius: 999px; color: #91a6b9; font-size: 8px; white-space: nowrap; }
+.dynamic-chart { display: flex; min-height: 170px; align-items: stretch; gap: 8px; margin-top: 16px; }
+.dynamic-chart-column { display: flex; min-width: 0; flex: 1; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; }
+.dynamic-chart-bar-area { display: flex; width: 100%; height: 118px; align-items: flex-end; justify-content: center; border-bottom: 1px solid #304357; background: repeating-linear-gradient(to bottom, transparent 0, transparent 28px, #30435770 29px, transparent 30px); }
+.dynamic-chart-bar-area i { display: block; width: min(60%, 34px); min-height: 2px; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #70d0f0, #3e94bd); }
+.dynamic-chart-column strong { color: #d7e5ef; font-size: 8px; }
+.dynamic-chart-column > span { color: #91a6b9; font-size: 8px; }
+.dynamic-chart-rows { display: grid; align-content: start; gap: 12px; max-height: 240px; overflow-y: auto; }
+.dynamic-chart-row { display: grid; grid-template-columns: minmax(54px, .7fr) minmax(55px, 1.4fr) 55px; align-items: center; gap: 8px; }
+.dynamic-chart-row > span:first-child { overflow: hidden; color: #b7c8d7; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+.dynamic-chart-track { height: 7px; overflow: hidden; border-radius: 8px; background: #304357; }
+.dynamic-chart-track i { display: block; height: 100%; min-width: 2px; border-radius: inherit; background: linear-gradient(90deg, #3e94bd, #70d0f0); }
+.dynamic-chart-row strong { color: #d7e5ef; font-size: 8px; text-align: right; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .charge-config-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .analytics-five-grid { grid-template-columns: 1fr; }
+  .analytics-chart-panel:first-child { grid-column: auto; }
+}
+
+@media (max-width: 600px) {
+  .fleet-vehicle-form { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-right: 12px; padding-left: 12px; }
+  .fleet-vehicle-form label:nth-child(2) { grid-column: 1 / -1; }
+  .fleet-vehicle-form > button { grid-column: 1 / -1; }
+  .add-vehicle-panel > summary { padding-right: 12px; padding-left: 12px; }
+  .charge-config-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .charging-config-panel { padding: 14px 12px; }
+  .charging-actions { align-items: stretch; flex-direction: column; }
+  .charging-actions .button { width: 100%; }
+  .analytics-five-grid { gap: 10px; }
+  .dynamic-chart { gap: 4px; }
+  .dynamic-chart-column strong { font-size: 7px; }
+}

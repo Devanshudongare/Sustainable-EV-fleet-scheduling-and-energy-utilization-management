@@ -7,7 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
   <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" defer></script>
+  <script src="stations-map.js" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -32,17 +38,42 @@
         </section>
         <section class="panel station-map-panel" aria-labelledby="station-map-title">
           <div class="panel-heading station-map-heading">
-            <div><h2 id="station-map-title">Station map</h2><p>Search a depot address to locate it on the map.</p></div>
-            <span class="map-badge"><span class="live-dot"></span> Google Maps</span>
+            <div><h2 id="station-map-title">Nearest Charging Spot</h2><p>Search across India to find nearby EV chargers, compare charger types, and get directions.</p></div>
+            <div class="charging-map-links"><span class="map-badge"><span class="live-dot"></span> OpenStreetMap data</span><a href="https://chargeradar.in/map" target="_blank" rel="noopener noreferrer">ChargeRadar reference map ↗</a></div>
           </div>
           <form class="station-map-search" id="station-map-search">
-            <label class="sr-only" for="station-map-address">Depot address or place</label>
-            <input id="station-map-address" name="address" type="search" placeholder="Enter a depot address or place" autocomplete="street-address">
-            <button class="button button-primary" type="submit">Find location</button>
+            <label class="sr-only" for="station-map-address">Search a city, area, pincode, or coordinates in India</label>
+            <input id="station-map-address" name="address" type="search" placeholder="Search city, area, pincode, or lat, lng" autocomplete="street-address">
+            <label class="charging-radius-label" for="charging-search-radius">Radius
+              <select id="charging-search-radius" name="radius">
+                <option value="5000">5 km</option>
+                <option value="10000" selected>10 km</option>
+                <option value="25000">25 km</option>
+              </select>
+            </label>
+            <button class="button button-primary" type="submit">Find nearby</button>
+            <button class="button button-secondary" id="find-nearby-current-location" type="button">Near me</button>
           </form>
-          <p class="station-map-status" id="station-map-status" role="status" aria-live="polite">Add your Google Maps API key in stations-map.js to load the map.</p>
-          <div class="station-map" id="station-map" role="region" aria-label="Google map of charging station locations">
-            <p class="station-map-placeholder">The map will appear here after you add your API key.</p>
+          <div class="charging-map-filters" role="group" aria-label="Filter charging spot types">
+            <label><input type="checkbox" name="charger-type" value="dc" checked> DC fast</label>
+            <label><input type="checkbox" name="charger-type" value="ac" checked> AC</label>
+            <label><input type="checkbox" name="charger-type" value="swap" checked> Battery swap</label>
+          </div>
+          <p class="station-map-status" id="station-map-status" role="status" aria-live="polite">Search an Indian city or pincode, or use Near me to find community-mapped charging spots.</p>
+          <div class="station-map" id="station-map" role="region" aria-label="Interactive India map of nearby EV charging spots">
+            <p class="station-map-placeholder">Loading map tiles…</p>
+          </div>
+          <section class="nearby-charging-results" aria-labelledby="nearby-charging-title">
+            <div class="nearby-charging-heading"><h3 id="nearby-charging-title">Nearby charging spots</h3><span id="charging-results-count">Search a location to see results</span></div>
+            <div class="nearby-charging-list" id="charging-results-list" aria-live="polite"><p class="road-feedback-empty">Choose a search area to load nearby charging spots.</p></div>
+          </section>
+          <div class="station-map-guide" aria-label="Map legend and guidance">
+            <div class="station-map-legend">
+              <span><i class="charger-legend-dot charger-legend-dc" aria-hidden="true"></i> DC fast</span>
+              <span><i class="charger-legend-dot charger-legend-ac" aria-hidden="true"></i> AC</span>
+              <span><i class="charger-legend-dot charger-legend-swap" aria-hidden="true"></i> Battery swap</span>
+            </div>
+            <p>Zoom with the scroll wheel or controls; drag to explore. Listings come from OpenStreetMap, may be incomplete or approximate, and should be confirmed with the charging operator before travel.</p>
           </div>
           <section class="road-feedback" aria-labelledby="road-feedback-title">
             <div class="road-feedback-heading">
@@ -94,6 +125,5 @@
       </div>
     </main>
   </div>
-  <script src="stations-map.js" defer></script>
 </body>
 </html>
