@@ -1,4 +1,5 @@
-# Environment & Secrets (NEVER commit credentials)
+# Backend credentials belong in .env; see .env.example for the required variable names.
+# Keep Supabase secret keys on the backend only. Never commit real credential values.
 .env
 .env.*
 !.env.example
